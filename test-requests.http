@@ -1,0 +1,244 @@
+### MVR Gateway - Manual Test Requests
+### Run all services first: C:\Hackathon\sample-mvr-ecosystem\start-all-services.ps1
+### Gateway runs on http://localhost:8080
+
+@baseUrl = http://localhost:8080
+
+# ─────────────────────────────────────────────
+#  GATEWAY HEALTH
+# ─────────────────────────────────────────────
+
+### Gateway Health Check
+GET {{baseUrl}}/api/health
+
+# ─────────────────────────────────────────────
+#  DIRECT SERVICE HEALTH CHECKS
+# ─────────────────────────────────────────────
+
+### Driver Service Health
+GET http://localhost:8081/drivers/health
+
+### Vehicle Service Health
+GET http://localhost:8082/vehicles/health
+
+### License Service Health
+GET http://localhost:8083/licenses/health
+
+### Violation Service Health
+GET http://localhost:8084/violations/health
+
+### Policy Service Health
+GET http://localhost:8085/policies/health
+
+### Claims Service Health
+GET http://localhost:8086/claims/health
+
+### Notification Service Health
+GET http://localhost:8087/notifications/health
+
+# ─────────────────────────────────────────────
+#  GATEWAY AGGREGATION ENDPOINTS (GET)
+# ─────────────────────────────────────────────
+
+### Get Driver by ID (via Gateway -> driver-service)
+GET {{baseUrl}}/api/drivers/1
+
+### Get Vehicle by ID (via Gateway -> vehicle-service)
+GET {{baseUrl}}/api/vehicles/1
+
+### Get License by ID (via Gateway -> license-service)
+GET {{baseUrl}}/api/licenses/1
+
+### Get Violation by ID (via Gateway -> violation-service)
+GET {{baseUrl}}/api/violations/1
+
+### Get Policy by ID (via Gateway -> policy-service)
+GET {{baseUrl}}/api/policies/1
+
+### Get Claim by ID (via Gateway -> claims-service)
+GET {{baseUrl}}/api/claims/1
+
+### Get Notification by ID (via Gateway -> notification-service)
+GET {{baseUrl}}/api/notifications/1
+
+# ─────────────────────────────────────────────
+#  KAFKA EVENT TRIGGERS (POST)
+#  These publish messages to Kafka topics:
+#  - POST /drivers  ->  "driver-created" topic
+#  - POST /claims   ->  "claim-created"  topic
+#  notification-service consumes both topics
+# ─────────────────────────────────────────────
+
+### Create Driver → publishes to Kafka "driver-created" topic
+POST http://localhost:8081/drivers
+Content-Type: application/json
+
+{
+  "firstName": "Alice",
+  "lastName": "Smith",
+  "licenseNumber": "DL-KAFKA-001",
+  "dateOfBirth": "1990-05-20",
+  "email": "alice.smith@example.com",
+  "phoneNumber": "555-1234"
+}
+
+### Create Another Driver → publishes another event
+POST http://localhost:8081/drivers
+Content-Type: application/json
+
+{
+  "firstName": "Bob",
+  "lastName": "Johnson",
+  "licenseNumber": "DL-KAFKA-002",
+  "email": "bob.j@example.com"
+}
+
+### Create Claim → publishes to Kafka "claim-created" topic
+POST http://localhost:8086/claims
+Content-Type: application/json
+
+{
+  "claimNumber": "CLM-KAFKA-001",
+  "claimDate": "2026-07-24",
+  "description": "Rear-end collision on highway",
+  "claimAmount": 3500.00,
+  "policyId": 1,
+  "driverId": 1,
+  "vehicleId": 1
+}
+
+### Create Another Claim → publishes another event
+POST http://localhost:8086/claims
+Content-Type: application/json
+
+{
+  "claimNumber": "CLM-KAFKA-002",
+  "claimDate": "2026-07-24",
+  "description": "Hail damage to vehicle",
+  "claimAmount": 1200.00,
+  "policyId": 2,
+  "driverId": 2,
+  "vehicleId": 2
+}
+
+# ─────────────────────────────────────────────
+#  DIRECT SERVICE ENDPOINTS (GET)
+# ─────────────────────────────────────────────
+
+### Get Driver directly from driver-service
+GET http://localhost:8081/drivers/1
+
+### Get Vehicle directly from vehicle-service
+GET http://localhost:8082/vehicles/1
+
+### Get License directly from license-service
+GET http://localhost:8083/licenses/1
+
+### Get Violation directly from violation-service
+GET http://localhost:8084/violations/1
+
+### Get Policy directly from policy-service
+GET http://localhost:8085/policies/1
+
+### Get Claim directly from claims-service
+GET http://localhost:8086/claims/1
+
+### Get Notification directly from notification-service
+GET http://localhost:8087/notifications/1
+### Run all services first: C:\Hackathon\sample-mvr-ecosystem\start-all-services.ps1
+### Gateway runs on http://localhost:8080
+
+@baseUrl = http://localhost:8080
+
+# ─────────────────────────────────────────────
+#  GATEWAY HEALTH
+# ─────────────────────────────────────────────
+
+### Gateway Health Check
+GET {{baseUrl}}/api/health
+
+# ─────────────────────────────────────────────
+#  DIRECT SERVICE HEALTH CHECKS
+# ─────────────────────────────────────────────
+
+### Driver Service Health
+GET http://localhost:8081/drivers/health
+
+### Vehicle Service Health
+GET http://localhost:8082/vehicles/health
+
+### License Service Health
+GET http://localhost:8083/licenses/health
+
+### Violation Service Health
+GET http://localhost:8084/violations/health
+
+### Policy Service Health
+GET http://localhost:8085/policies/health
+
+### Claims Service Health
+GET http://localhost:8086/claims/health
+
+### Notification Service Health
+GET http://localhost:8087/notifications/health
+
+# ─────────────────────────────────────────────
+#  GATEWAY AGGREGATION ENDPOINTS
+# ─────────────────────────────────────────────
+
+### Get Driver by ID (via Gateway -> driver-service)
+GET {{baseUrl}}/api/drivers/1
+
+### Get Vehicle by ID (via Gateway -> vehicle-service)
+GET {{baseUrl}}/api/vehicles/1
+
+### Get License by ID (via Gateway -> license-service)
+GET {{baseUrl}}/api/licenses/1
+
+### Get Violation by ID (via Gateway -> violation-service)
+GET {{baseUrl}}/api/violations/1
+
+### Get Policy by ID (via Gateway -> policy-service)
+GET {{baseUrl}}/api/policies/1
+
+### Get Claim by ID (via Gateway -> claims-service)
+GET {{baseUrl}}/api/claims/1
+
+### Get Notification by ID (via Gateway -> notification-service)
+GET {{baseUrl}}/api/notifications/1
+
+# ─────────────────────────────────────────────
+#  DIRECT SERVICE ENDPOINTS
+# ─────────────────────────────────────────────
+
+### Get Driver directly from driver-service
+GET http://localhost:8081/drivers/1
+
+### Get Vehicle directly from vehicle-service
+GET http://localhost:8082/vehicles/1
+
+### Get License directly from license-service
+GET http://localhost:8083/licenses/1
+
+### Get Violation directly from violation-service
+GET http://localhost:8084/violations/1
+
+### Get Policy directly from policy-service
+GET http://localhost:8085/policies/1
+
+### Get Claim directly from claims-service
+GET http://localhost:8086/claims/1
+
+### Get Notification directly from notification-service
+GET http://localhost:8087/notifications/1
+
+# ─────────────────────────────────────────────
+#  TEST WITH DIFFERENT IDs
+# ─────────────────────────────────────────────
+
+### Get Driver ID 2
+GET {{baseUrl}}/api/drivers/2
+
+### Get Driver ID 99
+GET {{baseUrl}}/api/drivers/99
+

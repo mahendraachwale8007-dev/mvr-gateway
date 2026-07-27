@@ -1,0 +1,26 @@
+spring:
+  application:
+    name: gateway-service
+  kafka:
+    bootstrap-servers: localhost:9092
+  cloud:
+    openfeign:
+      client:
+        config:
+          driver-service:
+            url: http://localhost:8081
+          vehicle-service:
+            url: http://localhost:8082
+          license-service:
+            url: http://localhost:8083
+          violation-service:
+            url: http://localhost:8084
+          policy-service:
+            url: http://localhost:8085
+          claims-service:
+            url: http://localhost:8086
+          notification-service:
+            url: http://localhost:8087
+
+server:
+  port: 8080
